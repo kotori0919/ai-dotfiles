@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Truncated/corrupt 1.2GB download; exceeds GitHub's 100MB per-file limit
+b7c7cfa74851991e090c4982719da554b5d48ba03d79f37e7f6df50a5d5709bc-*.zip

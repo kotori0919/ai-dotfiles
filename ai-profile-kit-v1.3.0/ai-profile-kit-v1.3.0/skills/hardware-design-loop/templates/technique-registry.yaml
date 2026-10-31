@@ -1,0 +1,38 @@
+# Techniques learned from expert fixes. One entry per named change pattern.
+# kind: executable = a function or script applies it; gui_card = a person must do it in the tool.
+# Escalate when no entry matches a failing check at or above min_confidence.
+
+min_confidence: 0.7
+escalation: >-
+  Stop and hand the case to a person with the failing check, measured values,
+  and the candidate techniques considered.
+
+techniques:
+  - id: T1
+    name: via-size-normalization
+    kind: executable
+    trigger: annular ring or hole clearance violations clustered on vias from the auto-router
+    action: align router via drill and pad with the fab rules and KiCad net classes, then re-run DRC
+    evidence:
+      board: FILL
+      before: {violations: FILL, unconnected: FILL}
+      after: {violations: FILL, unconnected: FILL}
+    function: FILL     # path::function when executable
+    replayed_on: []    # held-out problems and results
+    confidence: FILL
+
+  - id: T2
+    name: rip-up-and-reroute
+    kind: gui_card
+    trigger: a routed critical net is long or via-heavy relative to its straight-line distance
+    action: remove the net's routing and reroute with fewer vias and shorter topology, even if DRC already passes
+    evidence:
+      board: FILL
+      net: FILL
+      before: {length_mm: FILL, vias: FILL}
+      after: {length_mm: FILL, vias: FILL}
+    replayed_on: []
+    confidence: FILL
+
+spec_issues: []      # problems that came from the specification, fixed in the spec, not as techniques
+handoff_gaps: []     # missing libraries, footprints, or files in the handoff package

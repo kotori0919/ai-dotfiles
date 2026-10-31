@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "profile_id": "engineering-profile",
+  "profile_version": "1.0.0",
+  "research_date": "2026-09-27",
+  "kind": "DECLARATIVE_TEMPLATE_NOT_NATIVE_HARNESS_CONFIG",
+  "installation_state": "NOT_INSTALLED",
+  "compatibility_state": "NOT_RUNTIME_TESTED",
+  "scope": {
+    "default": "user-owned-config-and-explicit-project",
+    "remote_mutation": false,
+    "system_privilege": false,
+    "hardware_actions": false
+  },
+  "source": {
+    "core": "CORE_SYSTEM_PROMPT.md",
+    "skills": "skills",
+    "original": "reference/agents.original.md"
+  },
+  "harnesses": {
+    "primary": [
+      "omp",
+      "codex"
+    ],
+    "others": "detected-and-explicitly-targeted",
+    "auto_install_missing_harness": false
+  },
+  "profiles": {
+    "core": {
+      "candidates": [
+        "context7",
+        "gitleaks",
+        "ripgrep",
+        "fd",
+        "jq"
+      ],
+      "reuse_existing": true,
+      "add_only_missing_required": true
+    },
+    "context": {
+      "candidates": [
+        "context-mode"
+      ],
+      "enabled_after": [
+        "original_retrieval",
+        "approval_boundary",
+        "hooks_smoke",
+        "native_fallback"
+      ]
+    },
+    "frontend": {
+      "candidates": [
+        "styleseed",
+        "taste-skill",
+        "playwright-cli",
+        "chrome-devtools",
+        "figma",
+        "vercel-agent-skills"
+      ],
+      "enabled": false
+    },
+    "large-repo": {
+      "candidates": [
+        "graphify",
+        "serena",
+        "ast-grep",
+        "repomix"
+      ],
+      "enabled": false
+    },
+    "knowledge": {
+      "candidates": [
+        "qmd",
+        "cass",
+        "llm-wiki"
+      ],
+      "enabled": false
+    },
+    "security": {
+      "candidates": [
+        "semgrep",
+        "osv-scanner",
+        "trivy",
+        "cargo-deny"
+      ],
+      "enabled": false
+    },
+    "desktop": {
+      "candidates": [
+        "cua"
+      ],
+      "enabled": false,
+      "requires_explicit_target_and_isolation": true
+    },
+    "unity": {
+      "candidates": [
+        "unity-mcp"
+      ],
+      "enabled": false
+    },
+    "flutter": {
+      "candidates": [
+        "dart-flutter-mcp"
+      ],
+      "enabled": false
+    },
+    "numerical-ml": {
+      "candidates": [
+        "hypothesis",
+        "proptest",
+        "fast-check",
+        "hyperfine"
+      ],
+      "enabled": false
+    },
+    "compression-experiment": {
+      "candidates": [
+        "headroom",
+        "rtk",
+        "caveman"
+      ],
+      "enabled": false
+    }
+  },
+  "role_bindings": {
+    "main": null,
+    "scout": null,
+    "implementer": null,
+    "reviewer": null,
+    "vision": null
+  },
+  "role_policy": {
+    "preserve_current_main_model": true,
+    "critical_review_silent_downgrade": false,
+    "new_paid_provider": false,
+    "max_parallel_workers_default": 3
+  },
+  "selection_constraints": [
+    {
+      "domain": "same-output-path-compression",
+      "max_active": 1,
+      "choices": [
+        "context-mode",
+        "headroom",
+        "rtk",
+        "caveman"
+      ]
+    },
+    {
+      "domain": "primary-browser",
+      "max_active": 1,
+      "choices": [
+        "native",
+        "playwright-cli",
+        "playwright-mcp",
+        "agent-browser"
+      ]
+    },
+    {
+      "domain": "rule-file-generator",
+      "max_active": 1,
+      "choices": [
+        "existing",
+        "ruler",
+        "small-profile-renderer"
+      ]
+    },
+    {
+      "domain": "git-hook-manager",
+      "max_active": 1,
+      "choices": [
+        "existing",
+        "lefthook",
+        "pre-commit"
+      ]
+    }
+  ],
+  "lock_policy": {
+    "require_exact_versions_or_revisions": true,
+    "capture_integrity_when_available": true,
+    "preserve_project_lockfiles": true,
+    "automatic_updates": false
+  },
+  "resolved_tools": [],
+  "status_values": [
+    "ACTIVE",
+    "INSTALLED_DISABLED",
+    "NEEDS_AUTH",
+    "UNSUPPORTED",
+    "FAILED",
+    "NOT_TESTED"
+  ],
+  "resolved_tool_required_fields": [
+    "id",
+    "source_url",
+    "resolved_version_or_commit",
+    "integrity",
+    "license",
+    "install_scope",
+    "harness",
+    "transport",
+    "data_egress",
+    "permissions",
+    "effective_config_path",
+    "validation",
+    "status"
+  ]
+}

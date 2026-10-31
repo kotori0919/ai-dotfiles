@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "profile_id": "kotori-ai-profile",
+  "version": "1.2.2",
+  "date": "2026-10-31",
+  "timezone": "Asia/Seoul",
+  "owner": "kotori9",
+  "distribution_intent": "private_personal",
+  "scope": "AI use across implementation, research, creativity, learning, planning and records",
+  "artifact_kind": "portable_profile_package",
+  "activation_model": "One rendered core in one active global instruction file per harness, installed by `scripts/profile.py install`; relevant module sections and the design-concept skill must be read before substantive work in that domain. A path reference does not import the module.",
+  "personal_skill_installation": true,
+  "source_language": "English instructions; Korean user-facing documentation and responses",
+  "runtime_targets": [
+    "omp",
+    "codex",
+    "hermes",
+    "claude-code"
+  ],
+  "core": "CORE.md",
+  "modules": [
+    {
+      "id": "engineering",
+      "path": "modules/engineering.md",
+      "load": "Relevant sections for implementation, debugging, numerical/ML, performance or physical evidence."
+    },
+    {
+      "id": "research",
+      "path": "modules/research.md",
+      "load": "Evidence gathering, data interpretation, experimental claims or activity reconstruction."
+    },
+    {
+      "id": "creative",
+      "path": "modules/creative.md",
+      "load": "Intent, aesthetics, reference fidelity, scoped edits and representative previews."
+    },
+    {
+      "id": "learning",
+      "path": "modules/learning.md",
+      "load": "Definitions, principles, proofs and concrete implementation understanding."
+    },
+    {
+      "id": "planning",
+      "path": "modules/planning.md",
+      "load": "Tasks, calendars, journals, retrieval and cross-session project continuity."
+    }
+  ],
+  "decisions": {
+    "autonomous_within_scope": [
+      "implementation_methods",
+      "relevant_reading",
+      "defect_correction",
+      "proportionate_validation",
+      "commit",
+      "ordinary_push"
+    ],
+    "approval_when_not_already_authorized": [
+      "changed_requirements",
+      "changed_user_visible_contract",
+      "changed_approved_architecture",
+      "changed_parts_or_BOM",
+      "changed_visual_direction",
+      "pull_request_creation",
+      "merge",
+      "release",
+      "deployment",
+      "publication",
+      "new_installation",
+      "global_configuration_change",
+      "external_effects"
+    ],
+    "push_deployment_side_effect": "requires applicable deployment authority",
+    "existing_approval": "retain its scope and conditions; do not request duplicate approval",
+    "intermediate_review": "representative result before consequential downstream work; no fixed count or cadence",
+    "context_reading": "relevant project and related Vault by default; broader personal sources on request or task-specific authorization",
+    "subjective_acceptance": "user judgment; separate from technical verification",
+    "learning": "stage-by-stage definitions, principles, implementation links and decision evidence; optional nonblocking understanding checks",
+    "team": "AI chooses roles/headcount among available authorized routes; no fixed optimum asserted",
+    "efficiency": "reduce repeated input and tool noise first; preserve explanatory completeness; no unmeasured savings claim",
+    "product_ui_copy": "No unsolicited boilerplate warnings, authentication/storage implementation explanations, redundant help text, rhetorical negations or contrasts, stack descriptions, stated design intent, or placeholder content; preserve text needed for actions, decisions, errors and concrete consequential risks.",
+    "module_loading": "Read relevant sections before substantive domain work; combine overlapping modules; no unconditional full-module preload.",
+    "handoff": "Existing record retains goal/non-goals, state/revision/dirty changes, decisions/approvals, evidence, unresolved issues and next bounded action.",
+    "frontend_concept": "New or changed frontend visual direction: concept component on provisional tokens, one to three directions by openness, user approval of visual direction, then frozen tokens and project DESIGN.md before screens; existing design systems are read, not replaced.",
+    "frontend_reuse": "Query existing components and use project tokens before adding UI; adding project lint/boundary/copy checks is a proposed project decision, not an implicit install.",
+    "installation": "A user request to apply this package in a harness authorizes: copying the package to a stable versioned location, one managed core block in that harness's global instruction file, and installing bundled skills into that harness's skills directory with backups outside the loading path. It does not authorize hooks, MCP, plugins, permission, sandbox, model or project changes, or deleting unmanaged legacy text."
+  },
+  "tools": [
+    {
+      "id": "ponytail",
+      "selection": "standing_principle",
+      "role": "continuous anti-overengineering",
+      "runtime_installation": "not_inspected",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "notes": "Core carries the principle once. This package does not bundle or install upstream code."
+    },
+    {
+      "id": "caveman",
+      "selection": "maintain_when_available_and_validated",
+      "role": "primary compression owner",
+      "response_policy": "lite",
+      "policy_label_not_assumed_cli_flag": true,
+      "runtime_installation": "not_inspected",
+      "source": "https://github.com/JuliusBrussee/caveman",
+      "reviewed_on": "2026-10-29",
+      "notes": "Do not interpret maintenance as approval for all v4 features, automatic model routing, cloud routes, or hook changes. Use exact recovery for lossy output transforms."
+    },
+    {
+      "id": "playwright-cli",
+      "selection": "conditional_candidate",
+      "role": "actual UI execution and screenshots",
+      "trigger": "Existing approved browser capability is insufficient for the task.",
+      "source": "https://github.com/microsoft/playwright-cli",
+      "reviewed_on": "2026-10-29",
+      "version_pin": null,
+      "auto_install": false
+    },
+    {
+      "id": "context7",
+      "selection": "conditional_candidate",
+      "role": "version-specific dependency documentation",
+      "trigger": "Existing official-source/Firecrawl retrieval does not resolve the needed documentation.",
+      "source": "https://github.com/upstash/context7",
+      "reviewed_on": "2026-10-29",
+      "version_pin": null,
+      "auto_install": false
+    },
+    {
+      "id": "impeccable",
+      "selection": "conditional_candidate",
+      "role": "targeted critique/polish of an existing approved visual direction",
+      "trigger": "Concrete visual problem benefits from one selected operation.",
+      "source": "https://github.com/pbakaus/impeccable",
+      "reviewed_on": "2026-10-29",
+      "version_pin": null,
+      "auto_install": false,
+      "default_hooks": false,
+      "notes": "Its score and stylistic rules do not replace user acceptance. Inspect installation side effects before enabling."
+    },
+    {
+      "id": "context-mode",
+      "selection": "alternative_only_after_demonstrated_gap",
+      "role": "large tool-output/context management",
+      "trigger": "A concrete unresolved problem remains after native retrieval and the current compression owner.",
+      "source": "https://github.com/mksglu/context-mode",
+      "reviewed_on": "2026-10-29",
+      "auto_install": false,
+      "notes": "Do not stack a lossy transform on the same path by default. Native hook coverage varies."
+    },
+    {
+      "id": "storybook-mcp",
+      "selection": "conditional_candidate",
+      "role": "existing component metadata, docs and story tests for agents",
+      "trigger": "A React project with a component library where agents duplicate components or invent props.",
+      "source": "https://storybook.js.org/blog/storybook-mcp-for-react/",
+      "reviewed_on": "2026-10-29",
+      "version_pin": null,
+      "auto_install": false,
+      "notes": "Project-level addition requiring project approval. Vendor benchmark figures are not personal measurements."
+    }
+  ],
+  "provenance": {
+    "baseline_files": [
+      {
+        "name": "engineering-profile-kit-2026-09-27",
+        "library_file_id": "libfile_a4663f67e9fc8191a2ae1ee2cd4e1ca3"
+      },
+      {
+        "name": "engineering-profile-kit-2026-09-30-v1.1",
+        "library_file_id": "libfile_060bde10c56081919aab039c204b57e8"
+      }
+    ],
+    "research_window_kst": "2026-07-29 00:00 through 2026-10-29 14:33:44",
+    "evidence_scope": "Prior investigation combined accessible commit metadata, selected source files/diffs, journal records, user messages and artifacts. It was not a full read of every conversation or artifact.",
+    "documentation_reviewed_on": "Codex loading checked 2026-10-31; other runtime adapter guidance carried from 2026-10-29, not revalidated.",
+    "sources": [
+      {
+        "id": "omp-context",
+        "url": "https://omp.sh/docs/context-files",
+        "purpose": "Native instruction paths, precedence and loaded-source inspection."
+      },
+      {
+        "id": "omp-skills",
+        "url": "https://omp.sh/docs/skills",
+        "purpose": "On-demand skills versus standing context."
+      },
+      {
+        "id": "codex-agents",
+        "url": "https://developers.openai.com/codex/guides/agents-md",
+        "purpose": "Global/project chain and override selection."
+      },
+      {
+        "id": "claude-memory",
+        "url": "https://code.claude.com/docs/en/memory",
+        "purpose": "CLAUDE/AGENTS compatibility, imports and version conditions."
+      },
+      {
+        "id": "claude-loading",
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "purpose": "Skill, subagent and tool schema loading differences."
+      },
+      {
+        "id": "hermes-memory",
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory",
+        "purpose": "Bounded frozen user/environment memory."
+      },
+      {
+        "id": "hermes-context",
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files",
+        "purpose": "SOUL and scoped project instruction files."
+      },
+      {
+        "id": "context-engineering",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "purpose": "Selective retrieval, compaction and context design; not a measured effect on this user's tasks."
+      },
+      {
+        "id": "multi-agent-cost",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "purpose": "Parallelization and coordination tradeoffs; vendor results are not personal benchmarks."
+      }
+    ],
+    "third_party_code_bundled": false,
+    "authorship": "New profile text and helper code synthesized for the user's approved requirements. External projects are references/optional integrations, not vendored software.",
+    "baseline_v1_2_0": "The user's 12 answers and subsequent approval of the concrete v1.2 plan in this conversation on 2026-10-29.",
+    "user_decisions": "2026-10-31: User requested global Codex setup, explicit bundled .skill installation, correction of unnecessary UI copy, and audit/repackaging of the full attached profile as 1.2.1. 2026-10-31 (1.2.2): User asked to add the frontend methodology (text slop, concept component before screens, tokens and DESIGN.md from the approved concept) and to make the package apply globally when handed to OMP, Codex, Hermes or Claude Code.",
+    "v1_2_1_scope": "Attached v1.2.0 files and bundled skill, installed local Codex guidance, and relevant examples in this chat. Original 12-answer source and earlier cross-runtime experiments were not independently reverified.",
+    "upstream_skill_archive_sha256": "664b88d86dcc6a9405dfd3dc7dd811edb3c1302f4623cf950a2dc7489d4c0ced",
+    "source_archive_sha256": "b1a1c44a7c5214a1027e11d3a4f5cb22917230e22dbdd7c16d6a0c69f377d077",
+    "skills_locations_reviewed_on": "2026-10-31: Codex user skills ~/.agents/skills (learn.chatgpt.com/docs/build-skills); OMP agents provider ~/.agents/skills (aegis OMP README, pi.dev skills docs); Hermes ~/.hermes/skills (hermes-agent skills docs; per-profile HERMES_HOME/skills inferred, not confirmed); Claude Code ~/.claude/skills."
+  },
+  "validation": {
+    "package_integrity": "CONTENTS.sha256; scripts/profile.py verify.",
+    "helper_tests": "See VALIDATION.ko.md for fresh 1.2.2 results (32 tests).",
+    "behavior_cases": "evals/cases.json defines synthetic acceptance probes; definitions are not measured outcomes.",
+    "native_runtime_activation": "See VALIDATION.ko.md: simulated installs in temporary homes only; native runtimes NOT_RUN for 1.2.2.",
+    "user_environment_changes": "None in this build. Installs ran only in temporary homes.",
+    "token_or_cost_savings": "NOT_MEASURED",
+    "subjective_acceptance": "Future task outputs remain subject to user judgment.",
+    "prior_v1_2_0_trials": "Historical claims retained in audit references; not fresh 1.2.1 behavioral results."
+  },
+  "bundled_skills": [
+    {
+      "name": "hardware-verification-plan",
+      "path": "skills/hardware-verification-plan.skill",
+      "auto_install": true,
+      "policy_revision": "ai-profile-kit/1.2.1",
+      "changes": "Align approval, isolation, scope and evidence reuse with core; remove implicit three-attempt quota while preserving explicit caps; constrain selftest cleanup to its own process group. Technical oracle calculations unchanged.",
+      "sha256": "c448f6b407d0cd713dd5e615c5e87503e834b68f7a9244420265cf1cbdaf02a3",
+      "kind": "archive"
+    },
+    {
+      "name": "design-concept",
+      "kind": "directory",
+      "path": "skills/design-concept/SKILL.md",
+      "root": "skills/design-concept",
+      "auto_install": true,
+      "policy_revision": "ai-profile-kit/1.2.2",
+      "changes": "New: concept-before-screens workflow, DESIGN.md and token templates, project guardrail proposals, stdlib UI copy check.",
+      "sha256": "1162fbe0e57fb4afcfd54d146cc56387dd5bbefe0fd80e291ee19b10b275d6da"
+    }
+  ]
+}
