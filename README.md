@@ -1,20 +1,19 @@
 # dotfiles
 
-개발과 AI 활용 전반을 위한 개인 환경 소스. 현재 중심은 AI 에이전트 프로필이며, 하네스 설정·셸·에디터 설정이 이 저장소로 모인다.
+AI 활용, 엔지니어링, 개발 등 내가 하는 활동 전반을 아우르는 개인 환경(dotfiles) 소스. 현재 중심은 AI 에이전트 프로필(`ai-profile/`)이며, 하네스 설정·셸·에디터 설정과 그 밖의 도구 설정이 이 저장소로 모인다. 새 영역은 `ai-profile/`과 같은 최상위 디렉터리로 추가한다.
 
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
-| [`ai-profile/`](ai-profile/) | AI 프로필 정본. 계보 `engineering-profile 1.0.0 → 1.1.0 → kotori-ai-profile 1.2.1 → 1.2.2 → 1.3.0`, 버전별 소스 디렉터리 |
+| [`ai-profile/`](ai-profile/) | AI 프로필 정본. 계보 `engineering-profile 1.0.0 → 1.1.0 → kotori-ai-profile 1.2.1 → 1.2.2 → 1.3.0 → 1.4.0`, 버전별 소스 디렉터리 |
 | [`changelog/`](changelog/) | 버전별 변경 기록과 기록 규칙 |
-| [`claude-migration/`](claude-migration/) | Claude Code → omp 이관 시 확인한 선호와 메모리 정리 |
 
 ## 사용
 
 ```bash
 git clone https://github.com/kotori0919/dotfiles.git
-cd dotfiles/ai-profile/v1.3.0   # 최신
+cd dotfiles/ai-profile/v1.4.0   # 최신
 ```
 
 각 버전의 적용 진입점과 설치 범위는 [`ai-profile/README.md`](ai-profile/README.md), 변경 내역은 [`changelog/`](changelog/)에 있다.
@@ -25,7 +24,7 @@ cd dotfiles/ai-profile/v1.3.0   # 최신
 
 ```bash
 gh release list
-gh release download v1.3.0 --pattern 'ai-profile-v1.3.0.zip'
+gh release download v1.4.0 --pattern 'ai-profile-v1.4.0.zip'
 ```
 
 ## 저장소 규칙

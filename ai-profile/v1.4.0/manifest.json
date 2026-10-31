@@ -1,0 +1,629 @@
+{
+  "schema_version": 1,
+  "profile_id": "kotori-ai-profile",
+  "version": "1.4.0",
+  "date": "2026-10-31",
+  "timezone": "Asia/Seoul",
+  "owner": "kotori9",
+  "distribution_intent": "private_personal",
+  "scope": "AI use across implementation, research, creativity, learning, planning and records",
+  "artifact_kind": "portable_profile_package",
+  "activation_model": "One rendered core in one active global instruction file per harness, installed by `scripts/profile.py install`; relevant module sections and the design-concept skill must be read before substantive work in that domain. A path reference does not import the module.",
+  "personal_skill_installation": true,
+  "source_language": "English instructions; Korean user-facing documentation and responses",
+  "runtime_targets": [
+    "omp",
+    "codex",
+    "hermes",
+    "claude-code"
+  ],
+  "core": "CORE.md",
+  "modules": [
+    {
+      "id": "engineering",
+      "path": "modules/engineering.md",
+      "load": "Relevant sections for implementation, debugging, numerical/ML, performance or physical evidence."
+    },
+    {
+      "id": "research",
+      "path": "modules/research.md",
+      "load": "Evidence gathering, data interpretation, experimental claims or activity reconstruction."
+    },
+    {
+      "id": "creative",
+      "path": "modules/creative.md",
+      "load": "Intent, aesthetics, reference fidelity, scoped edits and representative previews."
+    },
+    {
+      "id": "learning",
+      "path": "modules/learning.md",
+      "load": "Definitions, principles, proofs and concrete implementation understanding."
+    },
+    {
+      "id": "planning",
+      "path": "modules/planning.md",
+      "load": "Tasks, calendars, journals, retrieval and cross-session project continuity."
+    }
+  ],
+  "decisions": {
+    "autonomous_within_scope": [
+      "implementation_methods",
+      "relevant_reading",
+      "defect_correction",
+      "proportionate_validation",
+      "commit",
+      "ordinary_push"
+    ],
+    "approval_when_not_already_authorized": [
+      "changed_requirements",
+      "changed_user_visible_contract",
+      "changed_approved_architecture",
+      "changed_parts_or_BOM",
+      "changed_visual_direction",
+      "pull_request_creation",
+      "merge",
+      "release",
+      "deployment",
+      "publication",
+      "new_installation",
+      "global_configuration_change",
+      "external_effects"
+    ],
+    "push_deployment_side_effect": "requires applicable deployment authority",
+    "existing_approval": "retain its scope and conditions; do not request duplicate approval",
+    "intermediate_review": "representative result before consequential downstream work; no fixed count or cadence",
+    "context_reading": "relevant project and related Vault by default; broader personal sources on request or task-specific authorization",
+    "subjective_acceptance": "user judgment; separate from technical verification",
+    "learning": "stage-by-stage definitions, principles, implementation links and decision evidence; optional nonblocking understanding checks",
+    "team": "AI chooses roles/headcount among available authorized routes; no fixed optimum asserted",
+    "efficiency": "reduce repeated input and tool noise first; preserve explanatory completeness; no unmeasured savings claim",
+    "product_ui_copy": "No unsolicited boilerplate warnings, authentication/storage implementation explanations, redundant help text, rhetorical negations or contrasts, stack descriptions, stated design intent, or placeholder content; preserve text needed for actions, decisions, errors and concrete consequential risks.",
+    "module_loading": "Read relevant sections before substantive domain work; combine overlapping modules; no unconditional full-module preload.",
+    "handoff": "Existing record retains goal/non-goals, state/revision/dirty changes, decisions/approvals, evidence, unresolved issues and next bounded action.",
+    "frontend_concept": "New or changed frontend visual direction: concept component on provisional tokens, one to three directions by openness, user approval of visual direction, then frozen tokens and project DESIGN.md before screens; existing design systems are read, not replaced. Screens are then built section by section; accepted states are committed.",
+    "frontend_reuse": "Query existing components and use project tokens before adding UI; adding project lint/boundary/copy checks is a proposed project decision, not an implicit install.",
+    "installation": "The primary path is the script: `python3 install.py` applies to every harness present on the machine; the agent path (INSTALL.md) runs the same script and handles NEEDS_DECISION and new-session checks. A request to apply authorizes: a stable package copy, one managed core block per harness global instruction file, bundled skills in each harness skills directory with backups outside the loading path. It does not authorize hooks, MCP, plugins, permission, sandbox, model or project changes, deleting unmanaged legacy text, or runtime downloads by bundled skills.",
+    "ponytail_scope": "Ponytail minimizes code, dependencies, architecture and process for the requested result; it does not shrink the result. Approved visual direction, states, required motion, accessibility, requested concept directions, hardware margins, net roles and verification evidence are part of the result. Ladder inside design: house component or token, styled native element, new code. Applies to a separately installed Ponytail skill or plugin too.",
+    "change_requests": "Read as what / where / must not change; when the last part is omitted, everything outside the named target stays.",
+    "hardware_design": "Code or engine-native representations, compact cited part cards, staged deterministic checks with located feedback, joint progress metrics, technique registry from expert fixes, escalation below confidence; fabrication and physical actions keep their own approval."
+  },
+  "tools": [
+    {
+      "id": "ponytail",
+      "selection": "standing_principle",
+      "role": "continuous anti-overengineering",
+      "runtime_installation": "present_on_omp_as_npm_plugin",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "notes": "Core carries the principle once with an explicit scope for design and hardware work. OMP already runs the upstream plugin (omp-plugins.lock.json); the kit does not bundle a second copy. If installed elsewhere, the core scope governs it.",
+      "reviewed_on": "2026-10-31",
+      "upstream_commit_reviewed": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846"
+    },
+    {
+      "id": "caveman",
+      "selection": "maintain_when_available_and_validated",
+      "role": "primary compression owner",
+      "response_policy": "lite",
+      "policy_label_not_assumed_cli_flag": true,
+      "runtime_installation": "omp_skills_bundled_1.4.0",
+      "source": "https://github.com/JuliusBrussee/caveman",
+      "reviewed_on": "2026-10-29",
+      "notes": "Primary compression owner. 1.4.0 bundles four unmodified skills for OMP only (voice, commit, review, help). Hooks, proxy, browse and automatic model routing are not installed. Claude Code and Codex already have the plugin."
+    },
+    {
+      "id": "playwright-cli",
+      "selection": "conditional_candidate",
+      "role": "actual UI execution and screenshots",
+      "trigger": "Existing approved browser capability is insufficient for the task.",
+      "source": "https://github.com/microsoft/playwright-cli",
+      "reviewed_on": "2026-10-29",
+      "version_pin": null,
+      "auto_install": false
+    },
+    {
+      "id": "context7",
+      "selection": "optional_external_omp",
+      "role": "version-specific dependency documentation",
+      "trigger": "Existing official-source/Firecrawl retrieval does not resolve the needed documentation.",
+      "source": "https://github.com/upstash/context7",
+      "reviewed_on": "2026-10-29",
+      "version_pin": "@upstash/context7-mcp@4.4.2",
+      "auto_install": false,
+      "external_id": "context7",
+      "notes": "Installed for OMP by scripts/externals.py as a stdio MCP server with an exact pinned version."
+    },
+    {
+      "id": "impeccable",
+      "selection": "bundled_skill",
+      "role": "targeted critique/polish of an existing approved visual direction",
+      "trigger": "Concrete visual problem benefits from one selected operation.",
+      "source": "https://github.com/pbakaus/impeccable",
+      "reviewed_on": "2026-10-29",
+      "version_pin": null,
+      "auto_install": true,
+      "default_hooks": false,
+      "notes": "Bundled unmodified at upstream commit 2f97a85 (skill 4.8.0). Engine binary download on first run is a new installation that needs approval once; hooks stay off unless the user enables them. Its score does not replace user acceptance."
+    },
+    {
+      "id": "context-mode",
+      "selection": "present_on_omp_not_installed_by_kit",
+      "role": "large tool-output/context management",
+      "trigger": "A concrete unresolved problem remains after native retrieval and the current compression owner.",
+      "source": "https://github.com/mksglu/context-mode",
+      "reviewed_on": "2026-10-29",
+      "auto_install": false,
+      "notes": "OMP already runs it as an npm plugin and MCP server. The kit only checks that it is present. It owns large tool-output handling on OMP, so no second tool-output compressor is enabled on that path."
+    },
+    {
+      "id": "storybook-mcp",
+      "selection": "conditional_candidate",
+      "role": "existing component metadata, docs and story tests for agents",
+      "trigger": "A React project with a component library where agents duplicate components or invent props.",
+      "source": "https://storybook.js.org/blog/storybook-mcp-for-react/",
+      "reviewed_on": "2026-10-29",
+      "version_pin": null,
+      "auto_install": false,
+      "notes": "Project-level addition requiring project approval. Vendor benchmark figures are not personal measurements."
+    },
+    {
+      "id": "playwright-mcp",
+      "selection": "not_installed_omp_has_builtin_browser",
+      "role": "actual UI execution, screenshots and console in a real browser",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "auto_install": false,
+      "reviewed_on": "2026-10-31",
+      "notes": "OMP ships a built-in browser tool and its MCP loader ignores @playwright/mcp (observed 2026-10-31: the server is never mounted, and the OMP bundle blocks playwright/puppeteer MCP names). Not added to OMP. Other harnesses are out of scope for externals.py in 1.4.0.",
+      "pin_checked": "@playwright/mcp@0.0.83"
+    },
+    {
+      "id": "headroom",
+      "selection": "optional_external_omp_cli_only",
+      "role": "on-demand compression of files and logs by CLI",
+      "source": "https://github.com/headroomlabs-ai/headroom",
+      "version_pin": "headroom-ai==0.41.0",
+      "auto_install": false,
+      "external_id": "headroom",
+      "reviewed_on": "2026-10-31",
+      "notes": "CLI only. `headroom wrap`, the proxy and its MCP server are NOT enabled, because context-mode already owns tool-output handling on OMP and overlapping compressors on one path are excluded by the core."
+    },
+    {
+      "id": "omniroute",
+      "selection": "not_installed",
+      "role": "multi-provider API gateway and model router",
+      "source": "https://github.com/diegosouzapw/OmniRoute",
+      "auto_install": false,
+      "reviewed_on": "2026-10-31",
+      "notes": "A gateway changes model routing and needs provider accounts or keys. That is a model-route change this kit does not make. Catalogued only; installing it is a separate decision."
+    },
+    {
+      "id": "taste-skill",
+      "selection": "present_on_omp",
+      "role": "art direction, reference images and a browser check for frontend work",
+      "source": "https://github.com/Leonxlnx/taste-skill",
+      "auto_install": false,
+      "upstream_commit_reviewed": "12af471f627f866411b4bd785b19646d3672784c",
+      "reviewed_on": "2026-10-31",
+      "notes": "Already installed as design-taste-frontend in ~/.agents/skills; the kit checks presence and routes to it, and does not overwrite it."
+    },
+    {
+      "id": "styleseed",
+      "selection": "bundled_skill_omp",
+      "role": "design rules, scored gate and rendered verification for UI",
+      "source": "https://github.com/bitjaru/styleseed",
+      "upstream_commit_reviewed": "ce66f1dc1d14609ec43bc48eed1d97abb51489c8",
+      "auto_install": true,
+      "reviewed_on": "2026-10-31",
+      "notes": "See bundled_skills."
+    },
+    {
+      "id": "graphify",
+      "selection": "present_on_omp",
+      "role": "codebase knowledge graph",
+      "source": "https://github.com/Graphify-Labs/graphify",
+      "upstream_commit_reviewed": "a0946f962af31b19bff941b453f6dae9a7077c7a",
+      "reviewed_on": "2026-10-31",
+      "auto_install": false,
+      "notes": "CLI and skill already present; the kit only checks."
+    }
+  ],
+  "provenance": {
+    "baseline_files": [
+      {
+        "name": "engineering-profile-kit-2026-09-27",
+        "library_file_id": "libfile_a4663f67e9fc8191a2ae1ee2cd4e1ca3"
+      },
+      {
+        "name": "engineering-profile-kit-2026-09-30-v1.1",
+        "library_file_id": "libfile_060bde10c56081919aab039c204b57e8"
+      }
+    ],
+    "research_window_kst": "2026-07-29 00:00 through 2026-10-29 14:33:44",
+    "evidence_scope": "Prior investigation combined accessible commit metadata, selected source files/diffs, journal records, user messages and artifacts. It was not a full read of every conversation or artifact.",
+    "documentation_reviewed_on": "Codex loading checked 2026-10-31; other runtime adapter guidance carried from 2026-10-29, not revalidated.",
+    "sources": [
+      {
+        "id": "omp-context",
+        "url": "https://omp.sh/docs/context-files",
+        "purpose": "Native instruction paths, precedence and loaded-source inspection."
+      },
+      {
+        "id": "omp-skills",
+        "url": "https://omp.sh/docs/skills",
+        "purpose": "On-demand skills versus standing context."
+      },
+      {
+        "id": "codex-agents",
+        "url": "https://developers.openai.com/codex/guides/agents-md",
+        "purpose": "Global/project chain and override selection."
+      },
+      {
+        "id": "claude-memory",
+        "url": "https://code.claude.com/docs/en/memory",
+        "purpose": "CLAUDE/AGENTS compatibility, imports and version conditions."
+      },
+      {
+        "id": "claude-loading",
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "purpose": "Skill, subagent and tool schema loading differences."
+      },
+      {
+        "id": "hermes-memory",
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory",
+        "purpose": "Bounded frozen user/environment memory."
+      },
+      {
+        "id": "hermes-context",
+        "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files",
+        "purpose": "SOUL and scoped project instruction files."
+      },
+      {
+        "id": "context-engineering",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "purpose": "Selective retrieval, compaction and context design; not a measured effect on this user's tasks."
+      },
+      {
+        "id": "multi-agent-cost",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "purpose": "Parallelization and coordination tradeoffs; vendor results are not personal benchmarks."
+      },
+      {
+        "id": "vibe-app-design",
+        "url": "https://aiapp.help/blog/261024-vibe-app-design/",
+        "purpose": "Mood adjectives, named colors and fonts, real copy, section-by-section, what/where/keep edits, empty and auth states."
+      },
+      {
+        "id": "design-md-spec",
+        "url": "https://github.com/google-labs-code/design.md",
+        "purpose": "DESIGN.md token frontmatter and section order (alpha)."
+      },
+      {
+        "id": "ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "purpose": "Upstream Ponytail rules reviewed for scope."
+      },
+      {
+        "id": "pcb-routing-human-fix",
+        "url": "https://edgelog.dev/ko/blog/llm-pcb-routing-human-taught/",
+        "purpose": "Joint DRC/unrouted metrics, net roles, technique registry, escalation."
+      },
+      {
+        "id": "pcbschemagen",
+        "url": "https://arxiv.org/abs/2602.00510",
+        "purpose": "Code-first schematics, compact part knowledge, staged verification, located feedback."
+      },
+      {
+        "id": "pcbworld",
+        "url": "https://arxiv.org/abs/2607.05915",
+        "purpose": "Engine-grounded closed-loop PCB routing."
+      },
+      {
+        "id": "cad-fea-feedback",
+        "url": "https://arxiv.org/abs/2605.17448",
+        "purpose": "Blueprint before CAD code, FEA and rich-view feedback."
+      },
+      {
+        "id": "kicad-drc-json",
+        "url": "https://docs.kicad.org/doxygen/rc__json__schema_8h_source.html",
+        "purpose": "DRC JSON field names."
+      }
+    ],
+    "third_party_code_bundled": true,
+    "authorship": "Profile text, design-concept, hardware-design-loop and helper code synthesized for the user's approved requirements. frontend-design, webapp-testing and impeccable are third-party skills bundled unmodified under Apache-2.0; see THIRD_PARTY_NOTICES.md.",
+    "baseline_v1_2_0": "The user's 12 answers and subsequent approval of the concrete v1.2 plan in this conversation on 2026-10-29.",
+    "user_decisions": "2026-10-31: User requested global Codex setup, explicit bundled .skill installation, correction of unnecessary UI copy, and audit/repackaging of the full attached profile as 1.2.1. 2026-10-31 (1.2.2): User asked to add the frontend methodology (text slop, concept component before screens, tokens and DESIGN.md from the approved concept) and to make the package apply globally when handed to OMP, Codex, Hermes or Claude Code. 2026-10-31 (1.3.0): User asked to apply the aiapp.help vibe-app design workflow, include several design skills, address Ponytail being always on, compare agent-driven versus script installation and build v1.3 on the better one, and research and apply hardware design methodology (edgelog PCB routing article, PCBSchemaGen).",
+    "v1_2_1_scope": "Attached v1.2.0 files and bundled skill, installed local Codex guidance, and relevant examples in this chat. Original 12-answer source and earlier cross-runtime experiments were not independently reverified.",
+    "upstream_skill_archive_sha256": "664b88d86dcc6a9405dfd3dc7dd811edb3c1302f4623cf950a2dc7489d4c0ced",
+    "source_archive_sha256": "b1a1c44a7c5214a1027e11d3a4f5cb22917230e22dbdd7c16d6a0c69f377d077",
+    "skills_locations_reviewed_on": "2026-10-31: Codex user skills ~/.agents/skills (learn.chatgpt.com/docs/build-skills); OMP agents provider ~/.agents/skills (aegis OMP README, pi.dev skills docs); Hermes ~/.hermes/skills (hermes-agent skills docs; per-profile HERMES_HOME/skills inferred, not confirmed); Claude Code ~/.claude/skills."
+  },
+  "validation": {
+    "package_integrity": "CONTENTS.sha256; scripts/profile.py verify.",
+    "helper_tests": "See VALIDATION.ko.md for fresh 1.4.0 results.",
+    "behavior_cases": "evals/cases.json defines synthetic acceptance probes; definitions are not measured outcomes.",
+    "native_runtime_activation": "See VALIDATION.ko.md: 1.4.0 was installed and exercised on the real OMP only; Claude Code, Codex and Hermes were not re-run for 1.4.0.",
+    "user_environment_changes": "None in this build. Installs ran only in temporary homes.",
+    "token_or_cost_savings": "NOT_MEASURED",
+    "subjective_acceptance": "Future task outputs remain subject to user judgment.",
+    "prior_v1_2_0_trials": "Historical claims retained in audit references; not fresh 1.2.1 behavioral results.",
+    "third_party_scripts": "Reviewed statically (pattern scan of caveman and styleseed skill files); not executed by the build except as listed in VALIDATION.ko.md."
+  },
+  "bundled_skills": [
+    {
+      "name": "hardware-verification-plan",
+      "path": "skills/hardware-verification-plan.skill",
+      "auto_install": true,
+      "policy_revision": "ai-profile-kit/1.2.1",
+      "changes": "Align approval, isolation, scope and evidence reuse with core; remove implicit three-attempt quota while preserving explicit caps; constrain selftest cleanup to its own process group. Technical oracle calculations unchanged.",
+      "sha256": "c448f6b407d0cd713dd5e615c5e87503e834b68f7a9244420265cf1cbdaf02a3",
+      "kind": "archive"
+    },
+    {
+      "name": "design-concept",
+      "kind": "directory",
+      "path": "skills/design-concept/SKILL.md",
+      "root": "skills/design-concept",
+      "auto_install": true,
+      "policy_revision": "ai-profile-kit/1.3.0",
+      "changes": "1.3.0: router to bundled design skills, mood-adjective brief, section-by-section build, what/where/keep change requests, Ponytail scope, DESIGN.md spec template and separate decisions log.",
+      "sha256": "cb4265c4e1a0349f3841fc947761d97d83727ab0f6f27903437eaa2287b70448"
+    },
+    {
+      "name": "hardware-design-loop",
+      "kind": "directory",
+      "path": "skills/hardware-design-loop/SKILL.md",
+      "root": "skills/hardware-design-loop",
+      "auto_install": true,
+      "policy_revision": "ai-profile-kit/1.3.0",
+      "changes": "New: AI-assisted hardware design loop, part card and technique registry templates, pcb_net_diff.py.",
+      "sha256": "9301b84e22134b766317c6291963f05cd9783f9ece18895964d2c7ee52c14781"
+    },
+    {
+      "name": "frontend-design",
+      "kind": "directory",
+      "path": "skills/frontend-design/SKILL.md",
+      "root": "skills/frontend-design",
+      "auto_install": true,
+      "third_party": true,
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+        "path": "skills/frontend-design",
+        "license": "Apache-2.0"
+      },
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
+    {
+      "name": "webapp-testing",
+      "kind": "directory",
+      "path": "skills/webapp-testing/SKILL.md",
+      "root": "skills/webapp-testing",
+      "auto_install": true,
+      "third_party": true,
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+        "path": "skills/webapp-testing",
+        "license": "Apache-2.0"
+      },
+      "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+    },
+    {
+      "name": "impeccable",
+      "kind": "directory",
+      "path": "skills/impeccable/SKILL.md",
+      "root": "skills/impeccable",
+      "auto_install": true,
+      "third_party": true,
+      "upstream": {
+        "repo": "https://github.com/pbakaus/impeccable",
+        "commit": "2f97a85a4a87a80066a693bd3546b092bd300772",
+        "path": ".agents/skills/impeccable",
+        "license": "Apache-2.0",
+        "variant_paths": {
+          "default (codex, omp)": ".agents/skills/impeccable",
+          "claude-code": ".claude/skills/impeccable",
+          "hermes": ".hermes/skills/impeccable"
+        }
+      },
+      "sha256": "fab04b31f946573b00a8559db1fc070f8ea5825254d491c2b13156e5661a86d7",
+      "variants": {
+        "claude-code": "skills/impeccable-claude-code",
+        "hermes": "skills/impeccable-hermes"
+      }
+    },
+    {
+      "name": "caveman",
+      "kind": "directory",
+      "path": "skills/caveman/SKILL.md",
+      "root": "skills/caveman",
+      "auto_install": true,
+      "only_targets": [
+        "omp"
+      ],
+      "third_party": true,
+      "upstream": {
+        "repo": "https://github.com/JuliusBrussee/caveman",
+        "commit": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4",
+        "path": "skills/caveman",
+        "license": "Apache-2.0"
+      },
+      "policy_revision": "ai-profile-kit/1.4.0",
+      "changes": "1.4.0: vendored unmodified (Terse response voice, on demand). Installed for OMP only; Claude Code and Codex already load Caveman through their plugin. No hooks, proxy or model route.",
+      "sha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b"
+    },
+    {
+      "name": "caveman-commit",
+      "kind": "directory",
+      "path": "skills/caveman-commit/SKILL.md",
+      "root": "skills/caveman-commit",
+      "auto_install": true,
+      "only_targets": [
+        "omp"
+      ],
+      "third_party": true,
+      "upstream": {
+        "repo": "https://github.com/JuliusBrussee/caveman",
+        "commit": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4",
+        "path": "skills/caveman-commit",
+        "license": "Apache-2.0"
+      },
+      "policy_revision": "ai-profile-kit/1.4.0",
+      "changes": "1.4.0: vendored unmodified (Compact commit messages). Installed for OMP only; Claude Code and Codex already load Caveman through their plugin. No hooks, proxy or model route.",
+      "sha256": "c788a282fc75b981b421dfdad5d84ea7f83f946c126daa39cfc7d3f97845e193"
+    },
+    {
+      "name": "caveman-review",
+      "kind": "directory",
+      "path": "skills/caveman-review/SKILL.md",
+      "root": "skills/caveman-review",
+      "auto_install": true,
+      "only_targets": [
+        "omp"
+      ],
+      "third_party": true,
+      "upstream": {
+        "repo": "https://github.com/JuliusBrussee/caveman",
+        "commit": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4",
+        "path": "skills/caveman-review",
+        "license": "Apache-2.0"
+      },
+      "policy_revision": "ai-profile-kit/1.4.0",
+      "changes": "1.4.0: vendored unmodified (One-line review comments). Installed for OMP only; Claude Code and Codex already load Caveman through their plugin. No hooks, proxy or model route.",
+      "sha256": "599330563f19b5c59c3efddffcd7e8d9098b74c29817ab422ccd3253b103fcb8"
+    },
+    {
+      "name": "caveman-help",
+      "kind": "directory",
+      "path": "skills/caveman-help/SKILL.md",
+      "root": "skills/caveman-help",
+      "auto_install": true,
+      "only_targets": [
+        "omp"
+      ],
+      "third_party": true,
+      "upstream": {
+        "repo": "https://github.com/JuliusBrussee/caveman",
+        "commit": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4",
+        "path": "skills/caveman-help",
+        "license": "Apache-2.0"
+      },
+      "policy_revision": "ai-profile-kit/1.4.0",
+      "changes": "1.4.0: vendored unmodified (Caveman quick reference). Installed for OMP only; Claude Code and Codex already load Caveman through their plugin. No hooks, proxy or model route.",
+      "sha256": "0bf9ee3fc8a9258b2d5f6b8bf24ac21f0bf2e4b9b4641dbc426b74f18186f81d"
+    },
+    {
+      "name": "styleseed",
+      "kind": "directory",
+      "path": "skills/styleseed/SKILL.md",
+      "root": "skills/styleseed",
+      "auto_install": true,
+      "only_targets": [
+        "omp"
+      ],
+      "third_party": true,
+      "upstream": {
+        "repo": "https://github.com/bitjaru/styleseed",
+        "commit": "ce66f1dc1d14609ec43bc48eed1d97abb51489c8",
+        "path": "skills/styleseed",
+        "license": "MIT"
+      },
+      "policy_revision": "ai-profile-kit/1.4.0",
+      "changes": "1.4.0: vendored unmodified. One entry skill with internal workflows for design rules, scoring and verification. Installed for OMP only. Its update preflight and `ss-update` can reach the network when used.",
+      "sha256": "84b77a89d2652ef39f9a2e464d33197c199740ea9ef8a899a0bb89d71e2dfe09"
+    }
+  ],
+  "externals": [
+    {
+      "id": "context7",
+      "kind": "mcp",
+      "targets": [
+        "omp"
+      ],
+      "license": "MIT",
+      "source": "https://github.com/upstash/context7",
+      "pin": "@upstash/context7-mcp@4.4.2",
+      "published": "2026-10-15",
+      "server": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@upstash/context7-mcp@4.4.2"
+        ]
+      }
+    },
+    {
+      "id": "headroom",
+      "kind": "cli",
+      "targets": [
+        "omp"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://github.com/headroomlabs-ai/headroom",
+      "pin": "headroom-ai==0.41.0",
+      "published": "2026-10-14",
+      "detect": "headroom",
+      "install": [
+        "uv",
+        "tool",
+        "install",
+        "headroom-ai==0.41.0"
+      ],
+      "uninstall": [
+        "uv",
+        "tool",
+        "uninstall",
+        "headroom-ai"
+      ]
+    },
+    {
+      "id": "context-mode",
+      "kind": "present_check",
+      "targets": [
+        "omp"
+      ],
+      "check": {
+        "omp_plugin": "context-mode",
+        "mcp_server": "context-mode"
+      }
+    },
+    {
+      "id": "ponytail",
+      "kind": "present_check",
+      "targets": [
+        "omp"
+      ],
+      "check": {
+        "omp_plugin": "ponytail"
+      }
+    },
+    {
+      "id": "graphify",
+      "kind": "present_check",
+      "targets": [
+        "omp"
+      ],
+      "check": {
+        "binary": "graphify",
+        "skill": "graphify"
+      }
+    },
+    {
+      "id": "taste-skill",
+      "kind": "present_check",
+      "targets": [
+        "omp"
+      ],
+      "check": {
+        "skill": "design-taste-frontend"
+      }
+    },
+    {
+      "id": "omniroute",
+      "kind": "catalog_only",
+      "targets": [
+        "omp"
+      ],
+      "reason": "Model gateway; changes model routing and needs provider accounts. Not installed by this kit."
+    }
+  ]
+}

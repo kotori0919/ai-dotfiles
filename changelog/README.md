@@ -4,6 +4,7 @@
 
 | 버전 | 날짜 | 파일 | 요약 | 기록 |
 |---|---|---|---|---|
+| `v1.4.0` | 2026-10-31 | 314 | OMP용 스킬 5종(caveman 4, styleseed), `scripts/externals.py`(context7 MCP, headroom CLI), 경로별 담당 한 문장, 테스트 47개 | [v1.4.0.md](v1.4.0.md) |
 | `v1.3.0` | 2026-10-31 | 230 | hardware-design-loop, 외부 번들 스킬 5종, `install.py --target all`, 테스트 37개 | [v1.3.0.md](v1.3.0.md) |
 | `v1.2.2` | 2026-10-31 | 30 | design-concept 스킬, install/uninstall 도구, evals B17·B18 | [v1.2.2.md](v1.2.2.md) |
 | `v1.2.1` | 2026-10-31 | 21 | CORE·modules·adapters 재구성, `.skill` 선택 배포물과 체크섬 | [v1.2.1.md](v1.2.1.md) |
