@@ -13,8 +13,8 @@
 ## 사용
 
 ```bash
-git clone https://github.com/kotori0919/ai-agent-environment.git
-cd ai-agent-environment/ai-profile/v1.3.0   # 최신
+git clone https://github.com/kotori0919/dotfiles.git
+cd dotfiles/ai-profile/v1.3.0   # 최신
 ```
 
 각 버전의 적용 진입점과 설치 범위는 [`ai-profile/README.md`](ai-profile/README.md), 변경 내역은 [`changelog/`](changelog/)에 있다.
