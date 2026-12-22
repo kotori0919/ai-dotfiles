@@ -1,0 +1,49 @@
+{
+  "$comment": "Design intent as data. Commit next to the board. The gate compares the artifact against this file; change it deliberately, not to make a run pass.",
+  "board": "example",
+  "revision": "r1",
+  "expect_counts": {
+    "D": 4,
+    "R": 2,
+    "C": 3,
+    "J": 1
+  },
+  "arrays": [
+    {
+      "prefix": "D",
+      "axis": "x",
+      "pitch_mm": 10.0,
+      "pitch_cv_max": 0.06,
+      "note": "status LEDs are visible, pitch must look intentional"
+    }
+  ],
+  "labels": {
+    "max_distance_mm": 4.0,
+    "measure_from": "silkscreen_outline",
+    "$comment": "Review intent only: gate.py ignores measure_from; pcb_quality.py uses footprint-origin distance. Silkscreen-outline distance needs an independent check."
+  },
+  "signal_classes": {
+    "high_speed_nets": [],
+    "promote_right_angle": false,
+    "min_track_mm": 0.127,
+    "min_via_mm": 0.3
+  },
+  "fab": {
+    "name": "JLCPCB",
+    "layers": 4,
+    "thickness_mm": 1.6,
+    "finish": "HASL",
+    "min_hole_mm": 0.3,
+    "min_annular_ring_mm": 0.13
+  },
+  "assembly": {
+    "sides": ["top"],
+    "needs_fiducials": true,
+    "connector_access": "must open away from enclosure walls"
+  },
+  "approvals": {
+    "order_requires": "human",
+    "part_substitution": "approval",
+    "note": "part selection/substitution and orders require applicable approval; price/source refresh without substitution follows the profile core"
+  }
+}

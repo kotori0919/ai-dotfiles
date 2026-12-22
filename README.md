@@ -6,14 +6,14 @@ AI 활용, 엔지니어링, 개발 등 내가 하는 활동 전반을 아우르�
 
 | 경로 | 내용 |
 |---|---|
-| [`ai-profile/`](ai-profile/) | AI 프로필 정본. 계보 `engineering-profile 1.0.0 → 1.1.0 → kotori-ai-profile 1.2.1 → 1.2.2 → 1.3.0 → 1.4.0 → 1.4.1`, 버전별 소스 디렉터리 |
+| [`ai-profile/`](ai-profile/) | AI 프로필 정본. 계보 `engineering-profile 1.0.0 → 1.1.0 → kotori-ai-profile 1.2.1 → 1.2.2 → 1.3.0 → 1.4.0 → 1.4.1 → 1.5.0`, 버전별 소스 디렉터리 |
 | [`changelog/`](changelog/) | 버전별 변경 기록과 기록 규칙 |
 
 ## 사용
 
 ```bash
-git clone https://github.com/kotori0919/dotfiles.git
-cd dotfiles/ai-profile/v1.4.1   # 최신
+git clone https://github.com/kotori0919/ai-dotfiles.git
+cd ai-dotfiles/ai-profile/v1.5.0   # 최신
 ```
 
 각 버전의 적용 진입점과 설치 범위는 [`ai-profile/README.md`](ai-profile/README.md), 변경 내역은 [`changelog/`](changelog/)에 있다.
@@ -24,7 +24,7 @@ cd dotfiles/ai-profile/v1.4.1   # 최신
 
 ```bash
 gh release list
-gh release download v1.4.1 --pattern 'ai-profile-v1.4.1.zip'
+gh release download v1.5.0 --pattern 'ai-profile-v1.5.0.zip'
 ```
 
 ## 저장소 규칙

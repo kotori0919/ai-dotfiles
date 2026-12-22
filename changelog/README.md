@@ -4,6 +4,7 @@
 
 | 버전 | 날짜 | 파일 | 요약 | 기록 |
 |---|---|---|---|---|
+| `v1.5.0` | 2026-12-22 | 338 | Hermes 설치본 개정 회수(스킬 3종·설명 정책·로컬 추가), 옛 engineering-profile 주석 표식 감지, 테스트 60개 | [v1.5.0.md](v1.5.0.md) |
 | `v1.4.1` | 2026-10-31 | 317 | 한글 타이포그래피 지침, contrast.py의 rgb·hsl·oklch, OMP 감지 신호, 핸드오프 I1–I19 대조, 테스트 57개 | [v1.4.1.md](v1.4.1.md) |
 | `v1.4.0` | 2026-10-31 | 314 | OMP용 스킬 5종(caveman 4, styleseed), `scripts/externals.py`(context7 MCP, headroom CLI), 경로별 담당 한 문장, 테스트 47개 | [v1.4.0.md](v1.4.0.md) |
 | `v1.3.0` | 2026-10-31 | 230 | hardware-design-loop, 외부 번들 스킬 5종, `install.py --target all`, 테스트 37개 | [v1.3.0.md](v1.3.0.md) |

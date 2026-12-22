@@ -1,0 +1,23 @@
+# One card per non-trivial component. Keep it near 300 tokens; cite a datasheet page for every value.
+part: FILL           # manufacturer part number
+function: FILL       # one line
+package: FILL        # e.g. QFN-24 4x4 mm, 0.5 mm pitch
+footprint: FILL      # library:footprint, and whether it was checked against the land pattern drawing
+datasheet: FILL      # URL or file, with revision
+pins:
+  - {pin: "1", name: FILL, role: power_in}      # roles: power_in, power_out, ground, signal_in, signal_out,
+  - {pin: "2", name: FILL, role: ground}        # bidir, analog, clock, reset, enable, kelvin_source, nc, exposed_pad
+limits:
+  vin_abs_max: {value: FILL, unit: V, page: FILL}
+  vin_recommended: {min: FILL, max: FILL, unit: V, page: FILL}
+  current_max: {value: FILL, unit: A, page: FILL}
+required_external:
+  - FILL             # e.g. 10 uF X5R at VIN within 2 mm, page 14
+isolation:
+  - FILL             # boundaries that must not be crossed, creepage/clearance if any
+layout_notes:
+  - FILL             # e.g. exposed pad to GND with 5 vias, page 22
+lifecycle:
+  status: FILL       # active / NRND / EOL
+  stock_checked: YYYY-MM-DD
+  source: FILL       # distributor or parametric search used

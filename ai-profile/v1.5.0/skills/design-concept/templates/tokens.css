@@ -1,0 +1,80 @@
+/*
+  Provisional design tokens for a concept direction.
+  Every value marked FILL is chosen per direction during the concept step.
+  The structure is fixed; the values are not defaults to keep.
+  Components read only the semantic layer (section 2).
+*/
+
+/* 1. Primitive layer: raw values for this direction */
+:root {
+  --font-display: FILL, serif;
+  --font-body: FILL, sans-serif;
+  --font-mono: FILL, monospace;
+
+  --size-base: 1rem;   /* FILL */
+  --size-ratio: 1.25;  /* FILL: type scale ratio */
+
+  --neutral-0: #FILL;
+  --neutral-50: #FILL;
+  --neutral-100: #FILL;
+  --neutral-300: #FILL;
+  --neutral-500: #FILL;
+  --neutral-700: #FILL;
+  --neutral-900: #FILL;
+  --accent-500: #FILL;
+  --accent-600: #FILL;
+  --red-600: #FILL;
+  --green-600: #FILL;
+
+  --space-unit: 4px;   /* FILL */
+  --radius-unit: 4px;  /* FILL */
+  --duration-short: 120ms;  /* FILL */
+  --duration-long: 320ms;   /* FILL */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* FILL */
+}
+
+/* 2. Semantic layer: what components use */
+:root {
+  --color-bg: var(--neutral-0);
+  --color-surface: var(--neutral-50);
+  --color-surface-raised: var(--neutral-100);
+  --color-border: var(--neutral-300);
+  --color-text: var(--neutral-900);
+  --color-text-muted: var(--neutral-700);
+  --color-accent: var(--accent-500);
+  --color-accent-strong: var(--accent-600);
+  --color-on-accent: var(--neutral-0);
+  --color-danger: var(--red-600);
+  --color-success: var(--green-600);
+  --color-focus-ring: var(--accent-600);
+
+  --text-caption: calc(var(--size-base) / var(--size-ratio));
+  --text-body: var(--size-base);
+  --text-heading: calc(var(--size-base) * var(--size-ratio) * var(--size-ratio));
+  --text-display: calc(var(--size-base) * var(--size-ratio) * var(--size-ratio) * var(--size-ratio) * var(--size-ratio));
+
+  --space-1: calc(var(--space-unit) * 1);
+  --space-2: calc(var(--space-unit) * 2);
+  --space-3: calc(var(--space-unit) * 3);
+  --space-4: calc(var(--space-unit) * 4);
+  --space-6: calc(var(--space-unit) * 6);
+  --space-8: calc(var(--space-unit) * 8);
+
+  --radius-control: var(--radius-unit);
+  --radius-panel: calc(var(--radius-unit) * 2);
+
+  --motion-feedback: var(--duration-short) var(--ease-standard);
+  --motion-enter: var(--duration-long) var(--ease-standard);
+}
+
+/* 3. Dark mode, only when the product needs it */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--neutral-900);
+    --color-surface: #FILL;
+    --color-surface-raised: #FILL;
+    --color-border: #FILL;
+    --color-text: var(--neutral-50);
+    --color-text-muted: var(--neutral-300);
+  }
+}

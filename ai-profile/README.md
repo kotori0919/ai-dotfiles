@@ -18,6 +18,8 @@ kotori-ai-profile   1.3.0   (2026-10-31)  hardware-design-loop, 번들 디자인
 kotori-ai-profile   1.4.0   (2026-10-31)  OMP용 caveman·styleseed 스킬, MCP·도구 설치 스크립트(externals)
         ↓
 kotori-ai-profile   1.4.1   (2026-10-31)  한글 타이포그래피 지침, contrast 색 형식, 핸드오프 대조
+        ↓
+kotori-ai-profile   1.5.0   (2026-12-22)  설치본 개정 회수(스킬·설명 정책), 옛 프로필 주석 표식 감지
 ```
 
 엔지니어링 프로필은 AI 프로필의 상위 계보이며, 1.2.x부터 파일 구성(모듈·어댑터·스킬)이 AI 활용 전반으로 넓어졌다. 버전 안의 `manifest.json`이 선언하는 `profile_id`는 계보 그대로이며(`engineering-profile`, `kotori-ai-profile`), 이 저장소는 디렉터리와 이름만 `ai-profile`로 통일한다.
@@ -33,6 +35,7 @@ kotori-ai-profile   1.4.1   (2026-10-31)  한글 타이포그래피 지침, cont
 | `v1.3.0` | 2026-10-31 | 230 | 위 + hardware-design-loop, 번들 외부 스킬(Anthropic frontend-design·webapp-testing, Impeccable 4.8.0 변형 3종), `install.py`, `THIRD_PARTY_NOTICES.md` | `INSTALL.md`, `install.py` |
 | `v1.4.0` | 2026-10-31 | 314 | 위 + caveman 계열 4개·styleseed(OMP 전용, 업스트림 고정), `scripts/externals.py`(context7 MCP 서버, headroom CLI, 존재 확인), 테스트 47개 | `INSTALL.md`, `install.py`, `scripts/externals.py` |
 | `v1.4.1` | 2026-10-31 | 317 | 위 + `korean-typography.md`, contrast.py의 rgb·hsl·oklch, OMP 감지 신호, `proposals/`, 테스트 57개 | `INSTALL.md`, `install.py`, `scripts/externals.py` |
+| `v1.5.0` | 2026-12-22 | 338 | 위 + Hermes 설치본에서 회수한 design-concept·hardware-design-loop·hardware-verification-plan 개정과 참조·스크립트, core·learning 설명 정책, webapp-testing·Impeccable(Hermes) 로컬 추가, 옛 engineering-profile 주석 표식 감지, 테스트 60개 | `INSTALL.md`, `install.py`, `scripts/externals.py` |
 
 변경 내역은 버전별 [`../changelog/`](../changelog/)에 있다.
 
@@ -43,7 +46,7 @@ kotori-ai-profile   1.4.1   (2026-10-31)  한글 타이포그래피 지침, cont
 - 아카이브 이름은 `ai-profile-vX.Y.Z.zip`, 압축 해제 루트는 `ai-profile-vX.Y.Z/` 하나다. 파일명과 루트가 일치한다.
 
 ```bash
-v=v1.4.1
+v=v1.5.0
 out="$(pwd)/ai-profile/dist/ai-profile-$v.zip"
 tmp=$(mktemp -d)
 cp -R "ai-profile/$v" "$tmp/ai-profile-$v"
@@ -60,4 +63,4 @@ cp -R "ai-profile/$v" "$tmp/ai-profile-$v"
 
 ## 설치 상태
 
-이 저장소의 버전 디렉터리는 배포물 사본이다. 각 버전의 설치 여부와 실제 하네스 로딩은 버전 문서에 적힌 범위를 넘지 않는다. `v1.2.1`~`v1.3.0` 문서는 네 하네스 실제 설치본에서의 실행을 검증 결과로 주장하지 않는다. `v1.4.0`은 OMP 실제 설치본에서의 설치, 새 세션 로딩, 제작 테스트와 롤백을 확인했고 나머지 세 하네스는 확인하지 않았다. `v1.4.1`은 어느 하네스에도 설치하지 않았고 파일 검사와 OMP에서의 B18·B19 한 번씩만 실행했다.
+이 저장소의 버전 디렉터리는 배포물 사본이다. 각 버전의 설치 여부와 실제 하네스 로딩은 버전 문서에 적힌 범위를 넘지 않는다. `v1.2.1`~`v1.3.0` 문서는 네 하네스 실제 설치본에서의 실행을 검증 결과로 주장하지 않는다. `v1.4.0`은 OMP 실제 설치본에서의 설치, 새 세션 로딩, 제작 테스트와 롤백을 확인했고 나머지 세 하네스는 확인하지 않았다. `v1.4.1`은 어느 하네스에도 설치하지 않았고 파일 검사와 OMP에서의 B18·B19 한 번씩만 실행했다. 이후 Linux 호스트의 Hermes·Codex에는 1.4.1이 설치되어 쓰였다. `v1.5.0`은 그 Hermes 설치본을 기준으로 만들었고 어느 하네스에도 설치하지 않았다. 확인 범위는 `v1.5.0/VALIDATION.ko.md`.
